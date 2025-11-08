@@ -1,6 +1,6 @@
 # 📘 Customer Complaint Categorization & Action Agent
 
-This project is an **end-to-end AI-driven system** for categorizing customer complaints, assessing their urgency, and recommending actions for efficient resolution. The solution combines **NLP**, **machine learning**, vector search (ChromaDB), and LLM-powered reasoning (Gemini API), bundled with a beautiful **Streamlit dashboard** and a robust **FastAPI backend**.
+This project is an **end-to-end Agentic AI** designed to analyze, categorize, and prioritize customer complaints, while also providing actionable recommendations for efficient resolution. It seamlessly integrates NLP, machine learning, vector search (ChromaDB), and LLM reasoning (Gemini API), all wrapped in a Streamlit dashboard with a FastAPI backend for robust performance.
 
 ---
 
@@ -14,7 +14,7 @@ This project is an **end-to-end AI-driven system** for categorizing customer com
 
 ---
 
-# 🗂️ Codebase Structure
+## 🗂️ Codebase Structure
 
 The project consists of several modules and files:
 
@@ -31,7 +31,7 @@ The project consists of several modules and files:
 
 ---
 
-# 🌐 System Architecture
+## 🌐 System Architecture
 
 Below is a high-level architecture diagram showing the data and request flow across the system:
 
@@ -66,43 +66,31 @@ flowchart TD
 
 ---
 
-## 1. `app.py` — 📊 Streamlit Dashboard
+### 1. `app.py` — Streamlit Dashboard
 
 This file implements the **interactive frontend** for the complaint AI system.
 
-### Key Features:
-- **Modern UI:** Uses custom CSS for a professional look.
-- **Single or Bulk Input:** Accepts single complaints or uploads (CSV/JSON).
-- **Results Table:** Displays category, urgency, RAG (Red-Amber-Green), and suggested actions.
-- **Detail Drilldown:** Click a complaint to view full details and recommendations.
-- **Chat Assistant:** Embedded chat powered by Gemini LLM for contextual Q&A.
-- **Complaint History:** Browse previously processed complaints.
+#### Key Features:
+**Input:** Enter a single complaint or upload CSV/JSON files.
+**Results:** Shows category, urgency, RAG status, and suggested actions.
+**Details:** Click a complaint to see full info and recommendations.
+**Chat Assistant:** AI-powered chat for interactive guidance.
+**History:** View previously processed complaints.
 
-### Core Logic Overview
-
-- **Input Section:** Users can type a complaint or upload a file.
-- **Backend Calls:** Submits input to the `/process_complaints` API.
-- **Display Table:** Complaints are listed with computed fields and action buttons.
-- **Detail Page:** Shows selected complaint with all fields and formatted recommendations.
-- **Chat Widget:** Provides an intelligent, context-aware chat interface.
-- **History View:** Fetches and displays log history via `/complaint_history` API.
-
-### UI/UX Customizations
-
-- **Gradient headers**
-- **RAG badges** for urgency
-- **Animated buttons and hover effects**
-- **Responsive layouts**
+#### UI Highlights:
+Gradient headers and cards
+Color-coded RAG badges
+Hover effects and responsive layout
 
 ---
 
-## 2. `main.py` — 🚀 FastAPI Backend
+### 2. `main.py` — 🚀 FastAPI Backend
 
 The **backend API** serves as the bridge between the frontend and the intelligent pipeline.
 
-### Endpoints
+#### Endpoints
 
-#### 1. Process Complaints
+##### 1. Process Complaints
 
 ```api
 {
@@ -130,7 +118,7 @@ The **backend API** serves as the bridge between the frontend and the intelligen
 }
 ```
 
-#### 2. Complaint History
+##### 2. Complaint History
 
 ```api
 {
@@ -154,7 +142,7 @@ The **backend API** serves as the bridge between the frontend and the intelligen
 }
 ```
 
-#### 3. Chat Endpoint
+##### 3. Chat Endpoint
 
 ```api
 {
@@ -180,11 +168,11 @@ The **backend API** serves as the bridge between the frontend and the intelligen
 
 ---
 
-## 3. `agentic_ai_pipeline.py` — 🤖 Agentic AI Pipeline
+### 3. `agentic_ai_pipeline.py` — 🤖 Agentic AI Pipeline
 
 This is the **heart of the intelligent complaint processing workflow**.
 
-### Main Responsibilities
+#### Main Responsibilities
 
 - **Category Classification:** Uses a DistilBERT classifier (fine-tuned) to predict complaint category.
 - **Urgency Scoring:** Computes a sophisticated urgency index using:
@@ -200,7 +188,7 @@ This is the **heart of the intelligent complaint processing workflow**.
 - **Knowledge Base Update:** Adds new complaint-action pairs to ChromaDB if sufficiently novel.
 - **History Logging:** Maintains a CSV log of processed complaints.
 
-### Data Pipeline Flow
+#### Data Pipeline Flow
 
 ```mermaid
 flowchart TD
@@ -222,11 +210,11 @@ flowchart TD
 
 ---
 
-## 4. `urgency.py` — ⚡ Offline Urgency Data Preprocessing
+### 4. `urgency.py` — ⚡ Offline Urgency Data Preprocessing
 
 A **utility script** for annotating datasets with urgency index and RAG status.
 
-### What it does
+#### What it does
 
 - Reads a CSV dataset of complaints.
 - Scales urgency and sentiment scores.
@@ -236,7 +224,7 @@ A **utility script** for annotating datasets with urgency index and RAG status.
 
 ---
 
-## 5. `urgency_scorer.py` — 🧮 Alternative Urgency Pipeline
+### 5. `urgency_scorer.py` — 🧮 Alternative Urgency Pipeline
 
 Offers a **variant urgency scoring pipeline** using precomputed sentence embeddings.
 
@@ -247,11 +235,11 @@ Offers a **variant urgency scoring pipeline** using precomputed sentence embeddi
 
 ---
 
-## 6. `classifier.py` — 🏷️ Complaint Category Classifier Training
+### 6. `classifier.py` — 🏷️ Complaint Category Classifier Training
 
 Trains a **DistilBERT-based classifier** to categorize complaints.
 
-### Steps
+#### Steps
 
 1. Loads labeled training data.
 2. Encodes texts via DistilBERT tokenizer.
@@ -262,7 +250,7 @@ Trains a **DistilBERT-based classifier** to categorize complaints.
 
 ---
 
-## 7. `requirements.txt` — 📦 Dependencies
+### 7. `requirements.txt` — 📦 Dependencies
 
 All required Python packages, including:
 
@@ -274,11 +262,11 @@ All required Python packages, including:
 
 ---
 
-## 8. `input.json` / `output.json` — API Schema Specs
+### 8. `input.json` / `output.json` — API Schema Specs
 
 Describe the **input and output schema** for the complaint processing API.
 
-### Input Example
+#### Input Example
 
 ```json
 [
@@ -293,7 +281,7 @@ Describe the **input and output schema** for the complaint processing API.
 ]
 ```
 
-### Output Example
+#### Output Example
 
 ```json
 [
@@ -332,7 +320,7 @@ Describe the **input and output schema** for the complaint processing API.
 
 ---
 
-## 🧩 How It All Fits Together
+### 🧩 How It All Fits Together
 
 ```mermaid
 sequenceDiagram
@@ -354,7 +342,7 @@ sequenceDiagram
 
 ---
 
-## ⚙️ Getting Started
+### ⚙️ Getting Started
 
 1. **Install dependencies:**
    ```bash
@@ -378,7 +366,7 @@ sequenceDiagram
 ---
 
 
-## 🚩 Summary
+### 🚩 Summary
 
 - **Powerful AI agent** for complaint understanding and triage
 - **Full-stack:** From ML training to LLM refinement to user-facing dashboard
@@ -386,7 +374,7 @@ sequenceDiagram
 
 ---
 
-# 🙌 Contributing & Support
+## 🙌 Contributing & Support
 
 Questions? Suggestions? Open an issue or PR!
 
