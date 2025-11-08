@@ -31,6 +31,50 @@ The project consists of several modules and files:
 
 ---
 
+### ⚙️ Getting Started
+
+1. **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/AGENTTHINKTEAM139_V2.git
+    cd AGENTTHINKTEAM139_V2
+    ```
+3. **Create a virtual environment (recommended):**
+    ```bash
+    python -m venv agenticaiv2venv
+    source agenticaiv2venv/bin/activate   # On Mac/Linux
+    agenticaiv2venv\Scripts\activate      # On Windows
+    ```
+5. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+6. **Train (optional):** Run `classifier.py` if retraining your own classifier.
+7. **Start backend:**
+   ```bash
+   uvicorn main:app --reload
+   ```
+8. **Launch frontend:**
+   ```bash
+   streamlit run app.py
+   ```
+9. **Configure Gemini API key:**  
+   Create a `.env` file with:  
+   ```
+   GEMINI_API_KEY=your_api_key_here
+   ```
+   
+---
+
+## ⚡ Performance Highlights
+
+- **Low Latency:** Precomputed embeddings, ChromaDB search, and cached LLM responses ensure sub-second query times.
+- **Memory Efficient:** Models and cached actions load once; large datasets processed in batches.
+- **Smart Caching & KB(Knowledge Base):** Frequently used actions cached; ChromaDB enables fast semantic retrieval.
+- **Scalable:** Handles thousands of complaints; backend supports horizontal scaling.
+- **Reliable:** Duplicate detection, logging, and robust error handling maintain consistent performance.
+
+---
+
 ## 🌐 System Architecture
 
 Below is a high-level architecture diagram showing the data and request flow across the system:
@@ -71,16 +115,18 @@ flowchart TD
 This file implements the **interactive frontend** for the complaint AI system.
 
 #### Key Features:
-**Input:** Enter a single complaint or upload CSV/JSON files.
-**Results:** Shows category, urgency, RAG status, and suggested actions.
-**Details:** Click a complaint to see full info and recommendations.
-**Chat Assistant:** AI-powered chat for interactive guidance.
-**History:** View previously processed complaints.
+
+- **Input:** Enter a single complaint or upload CSV/JSON files.
+- **Results:** Shows category, urgency, RAG status, and suggested actions.
+- **Details:** Click a complaint to see full info and recommendations.
+- **Chat Assistant:** AI-powered chat for interactive guidance.
+- **History:** View previously processed complaints.
 
 #### UI Highlights:
-Gradient headers and cards
-Color-coded RAG badges
-Hover effects and responsive layout
+
+- Gradient headers and cards
+- Color-coded RAG badges
+- Hover effects and responsive layout
 
 ---
 
@@ -90,81 +136,9 @@ The **backend API** serves as the bridge between the frontend and the intelligen
 
 #### Endpoints
 
-##### 1. Process Complaints
-
-```api
-{
-    "title": "Process Complaints",
-    "description": "Categorize, score urgency, and suggest actions for incoming complaints (single or batch).",
-    "method": "POST",
-    "baseUrl": "http://127.0.0.1:8000",
-    "endpoint": "/process_complaints",
-    "headers": [],
-    "queryParams": [],
-    "pathParams": [],
-    "bodyType": "json",
-    "requestBody": "[{\"text\": \"Payment not received.\"}]",
-    "formData": [],
-    "responses": {
-        "200": {
-            "description": "Complaints processed successfully",
-            "body": "[{\"text\": \"Payment not received.\", \"predicted_category\": \"payment\", \"computed_urgency_index\": 0.68, \"RAG_status\": \"Amber\", \"Immediate_Attention\": false, \"suggested_action\": \"- Verify payment and resolve any discrepancies.\"}]"
-        },
-        "400": {
-            "description": "Missing or empty complaint",
-            "body": "{\"detail\": \"Complaint text cannot be empty\"}"
-        }
-    }
-}
-```
-
-##### 2. Complaint History
-
-```api
-{
-    "title": "Complaint History",
-    "description": "Retrieve history of previously logged complaints.",
-    "method": "GET",
-    "baseUrl": "http://127.0.0.1:8000",
-    "endpoint": "/complaint_history",
-    "headers": [],
-    "queryParams": [],
-    "pathParams": [],
-    "bodyType": "none",
-    "requestBody": "",
-    "formData": [],
-    "responses": {
-        "200": {
-            "description": "Returns logged complaints",
-            "body": "[{\"text\": \"...\", \"predicted_category\": \"...\", \"computed_urgency_index\": 0.81, \"...\": \"...\"}]"
-        }
-    }
-}
-```
-
-##### 3. Chat Endpoint
-
-```api
-{
-    "title": "Chat Assistant",
-    "description": "Conversational endpoint for the intelligent complaint assistant.",
-    "method": "POST",
-    "baseUrl": "http://127.0.0.1:8000",
-    "endpoint": "/chat",
-    "headers": [],
-    "queryParams": [],
-    "pathParams": [],
-    "bodyType": "json",
-    "requestBody": "{\"message\": \"How can I file a complaint?\", \"history\": [[\"You\", \"Hi\"], [\"Agent\", \"Hello!\"]]}",
-    "formData": [],
-    "responses": {
-        "200": {
-            "description": "Agent response",
-            "body": "{\"response\": \"To file a complaint, please describe your issue here.\"}"
-        }
-    }
-}
-```
+- POST ```api/process_complaints``` — Categorize complaints, compute urgency, and suggest actions (single or batch).
+- GET ```api/complaint_history``` — Retrieve previously logged complaints.
+- POST ```api/chat``` — AI-powered chat for interactive support.
 
 ---
 
@@ -174,7 +148,7 @@ This is the **heart of the intelligent complaint processing workflow**.
 
 #### Main Responsibilities
 
-- **Category Classification:** Uses a DistilBERT classifier (fine-tuned) to predict complaint category.
+- **Category Classification:** Uses a DistilBERT classifier (fine-tuned on 4-industries complaints dataset with 26 uniques categories) to predict complaint category.
 - **Urgency Scoring:** Computes a sophisticated urgency index using:
   - Pretrained sentence embeddings
   - Urgent keyword matching
@@ -200,12 +174,8 @@ flowchart TD
     F[Log to History]
     G[Return Results]
 
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
+    A --> B --> C --> D --> E --> F --G
+
 ```
 
 ---
@@ -216,11 +186,9 @@ A **utility script** for annotating datasets with urgency index and RAG status.
 
 #### What it does
 
-- Reads a CSV dataset of complaints.
 - Scales urgency and sentiment scores.
 - Boosts urgency for certain keywords and categories.
-- Assigns RAG (Red/Amber/Green) status by threshold.
-- Writes an updated CSV for downstream model training and analytics.
+- Assigns Red/Amber/Green status by threshold.
 
 ---
 
@@ -228,9 +196,9 @@ A **utility script** for annotating datasets with urgency index and RAG status.
 
 Offers a **variant urgency scoring pipeline** using precomputed sentence embeddings.
 
-- Loads a pretrained SentenceTransformer model.
+- Loads a pretrained **SentenceTransformer** model.
 - Integrates with classifier and ChromaDB.
-- Suggests actions using Gemini LLM with caching and knowledge base enrichment.
+- Suggests actions using Gemini LLM with caching and **knowledge base enrichment**.
 - Supports logging and deduplication.
 
 ---
@@ -320,57 +288,13 @@ Describe the **input and output schema** for the complaint processing API.
 
 ---
 
-### 🧩 How It All Fits Together
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI as Streamlit (app.py)
-    participant API as FastAPI (main.py)
-    participant Pipeline as Agentic Pipeline (agentic_ai_pipeline.py)
-    participant LLM as Gemini API
-
-    User->>UI: Enter complaint or upload file
-    UI->>API: POST /process_complaints
-    API->>Pipeline: Process DataFrame
-    Pipeline->>Pipeline: Classify, score, suggest, log
-    Pipeline->>LLM: (if needed) Refine action via Gemini
-    Pipeline-->>API: Return results
-    API-->>UI: Results JSON
-    UI-->>User: Display results, enable chat
-```
-
----
-
-### ⚙️ Getting Started
-
-1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Train (optional):** Run `classifier.py` if retraining your own classifier.
-3. **Start backend:**
-   ```bash
-   uvicorn main:app --reload
-   ```
-4. **Launch frontend:**
-   ```bash
-   streamlit run app.py
-   ```
-5. **Configure Gemini API key:**  
-   Create a `.env` file with:  
-   ```
-   GEMINI_API_KEY=your_api_key_here
-   ```
-
----
-
-
-### 🚩 Summary
-
-- **Powerful AI agent** for complaint understanding and triage
-- **Full-stack:** From ML training to LLM refinement to user-facing dashboard
-- **Flexible:** Easy to extend, integrate, and deploy
+## 🚩 Summary
+- Autonomously reasons over complaints, refines actions, and updates the knowledge base
+- Classifies complaints, scores urgency, and suggests next steps
+- Combines ML, ChromaDB, Gemini LLM, and caching for fast, accurate results
+- Streamlit UI with drilldowns, RAG indicators, and embedded chat assistant
+- Handles single or bulk complaints with low latency and optimized memory use
+- It is feasible. Easy to extend, integrate, and deploy
 
 ---
 
