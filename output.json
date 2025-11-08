@@ -1,0 +1,32 @@
+[
+  {
+    "key": "predicted_category",
+    "label": "Category",
+    "description": "Predicted category of the complaint",
+    "types": ["string", "json"]
+  },
+  {
+    "key": "computed_urgency_index",
+    "label": "Urgency",
+    "description": "Numeric score representing the urgency of the complaint",
+    "types": ["number", "json"]
+  },
+  {
+    "key": "RAG_status",
+    "label": "RAG",
+    "description": "Red/Amber/Green status indicating priority",
+    "types": ["string", "json"]
+  },
+  {
+    "key": "Immediate_Attention",
+    "label": "Attention",
+    "description": "Whether the complaint requires immediate attention",
+    "types": ["boolean", "json"]
+  },
+  {
+    "key": "suggested_action",
+    "label": "Suggestions",
+    "description": "Action suggested by the agent to resolve the complaint",
+    "types": ["string", "json"]
+  }
+]

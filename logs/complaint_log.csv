@@ -1,0 +1,60 @@
+text,predicted_category,computed_urgency_index,RAG_status,Immediate_Attention,suggested_action,timestamp
+My internet is down since yesterday.,network_issue,0.144,Green,False,"Here are 1-2 concise professional suggestions for the support agent, building upon the base action:
+
+*   **Acknowledge the customer's frustration and provide a timeframe for the initial investigation:** ""I understand this is frustrating. I'm immediately checking our network logs to investigate the cause and will provide you with an update within [reasonable timeframe, e.g., 30 minutes].""
+*   **Gather more information to aid in diagnosis:** ""To help me understand the issue better, can you please confirm your account name or service address?""",2025-11-08 12:21:49.021910
+I sent money to the wrong account and need help.,other,0.217,Red,True,"- - Forward the request to the team specializing in payment disputes and incorrect transfers.
+- - Request the sender's transaction details, including date, time, amount, and recipient account information for investigation.
+- - Inform the sender that recovering funds sent to the wrong account is not guaranteed and depends on the recipient's cooperation.",2025-11-08 16:36:35.742599
+My cryptocurrency transaction is stuck for hours.,other,0.152,Green,False,"- - Request the transaction ID or hash to investigate the transaction's status on the blockchain.
+- - Advise the customer to check the network congestion and gas fees associated with the transaction.
+- - Explain the typical processing times for cryptocurrency transactions and manage expectations regarding resolution.",2025-11-08 16:36:35.742599
+I think someone tried to hack my online wallet.,other,0.142,Green,False,"- - Advise the user to change their online wallet password immediately and enable two-factor authentication for enhanced security.
+- - Recommend the user review their recent transaction history for any unauthorized activity and report any suspicious transactions.
+- - Suggest the user contact their wallet provider's security team directly to report the suspected hacking attempt and receive further assistance.",2025-11-08 16:36:35.742599
+The mobile recharge failed but money was deducted.,other,0.162,Amber,False,"- - Initiate a payment dispute investigation to explore the possibility of recovering the deducted funds.
+- - Gather comprehensive transaction details from the customer to facilitate a thorough investigation into the failed recharge.
+- - Clearly explain the process of recovering the funds and the potential challenges involved in retrieving the deducted amount.",2025-11-08 16:36:35.742599
+I can’t receive OTPs for online banking.,other,0.153,Amber,False,"- - Please verify your mobile number and network connectivity, ensuring that SMS services are active and not blocked.
+- - Check if your bank has the correct mobile number on file and if there are any temporary service disruptions.
+- - Consider alternative OTP delivery methods offered by your bank, such as email or authenticator apps.",2025-11-08 16:36:35.742599
+My card got blocked without notification.,Credit card or prepaid card,0.148,Green,False,"- - Investigate the reason for the card being blocked and provide a clear explanation to the customer.
+- - Apologize for the inconvenience caused by the lack of notification and review notification procedures.
+- - Offer assistance in unblocking the card or issuing a new one, depending on the reason for the block.",2025-11-08 16:36:35.742599
+I got a call asking me to share my bank PIN.,"Money transfer, virtual currency, or money service",0.152,Green,False,"- - Advise the consumer to never share their PIN with anyone, even if they claim to be from their bank.
+- - Encourage the consumer to report the incident to their bank immediately and consider changing their PIN.
+- - Recommend the consumer file a report with the FTC to help protect themselves and others from scams.",2025-11-08 16:36:35.742599
+The website shows wrong account balance.,other,0.153,Amber,False,"- - Please clear your browser's cache and cookies, then refresh the page to see if the balance updates.
+- - Verify the account balance by checking your most recent bank statement or contacting your bank directly.
+- - If the issue persists, submit a screenshot of the incorrect balance along with your account details through our secure support portal.",2025-11-08 16:36:35.742599
+My SIM isn’t working after porting.,other,0.142,Green,False,"- - Confirm the porting process is fully completed with the previous and current mobile carriers.
+- - Advise the customer to restart their device and check the SIM card is properly inserted.
+- - Escalate the issue to the porting team for immediate investigation if basic troubleshooting steps fail.",2025-11-08 16:36:35.742599
+I got wrong product delivery,Incorrect,0.157,Red,True,"- - Investigate the order details and shipping information to confirm the delivered product.
+- - Apologize for the error and offer options for resolution, such as a refund or exchange.
+- - Provide clear instructions for returning the incorrect product, including prepaid shipping if applicable.",2025-11-08 20:39:52.689682
+I got wrong product delivered,Incorrect,0.153,Red,True,- Forward to support team for investigation.,2025-11-08 21:10:43.121883
+My SIM card has not activated,other,0.148,Red,True,"- - Forward the customer's information and activation request to the SIM activation support team for immediate processing.
+- - Request the customer's SIM card number and phone number to investigate the activation status in the system.
+- - Provide the customer with an estimated timeframe for activation and a contact number for follow-up inquiries.",2025-11-08 21:14:05.633896
+My internet speed is very slow since morning.,network_issue,0.139,Green,False,"- - Verify the customer's account details and service plan.
+- - Escalate the ticket to the appropriate network support team.
+- - Inform the customer of the troubleshooting steps and expected resolution time.",2025-11-08 21:22:19.627482
+I was charged twice for my last payment.,billing,0.17,Red,True,"- - Review the customer's account for duplicate payments and confirm the transaction dates and amounts.
+- - Apologize for the inconvenience and explain the steps being taken to resolve the billing error.
+- - Process a refund for the duplicate charge and provide the customer with a confirmation number and estimated processing time.",2025-11-08 21:22:19.627482
+My new SIM card is not getting activated.,other,0.147,Green,False,"- - Verify the SIM card number and phone number to ensure accuracy and initiate activation troubleshooting.
+- - Apologize for the inconvenience and assure the customer you are escalating the issue to the activation team for resolution.
+- - Offer proactive updates on the activation status and alternative contact methods for further assistance.",2025-11-08 21:22:19.627482
+I received a suspicious email asking for my bank details.,other,0.156,Amber,False,"- - Advise the customer to not respond to the email and to delete it immediately.
+- - Direct the customer to the bank's fraud reporting process and your company's security information page.
+- - Explain that your company will never request bank details via email.",2025-11-08 21:22:19.627482
+I sent money to the wrong account and need help,other,0.217,Red,True,"- - - Advise the customer to not respond to the email and to delete it immediately.
+- - Direct the customer to the bank's fraud reporting process and your company's security information page.
+- - Explain that your company will never request bank details via email.",2025-11-08 21:37:47.352480
+My sim activation is delayed,other,0.198,Red,True,"- - Verify your SIM card number and phone number to expedite the activation process.
+- - I have escalated your activation request to our specialized SIM activation team for urgent attention.
+- - I will provide you with an updated activation timeline within [ timeframe ] and a contact number for further assistance.",2025-11-08 22:02:18.908482
+SIM card has not activated,other,0.148,Red,True,"- - Verify the date and time the SIM card was originally requested or shipped to understand potential delays.
+- - Confirm the customer's phone is unlocked and compatible with the network to rule out device-related issues.
+- - Ask if the customer has attempted to activate the SIM card themselves through any online portal or automated system.",2025-11-08 22:13:50.469704

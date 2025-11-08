@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+*.DS_Store
+
+# Virtual Environment
+agenticaiv2venv/
+
+
+# Models (optional: if large, store elsewhere or in Git LFS)
+models/
+*.zip
+
+# IDE / Editor files
+.vscode/
+.idea/

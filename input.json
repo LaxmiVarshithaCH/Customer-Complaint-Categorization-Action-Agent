@@ -1,0 +1,10 @@
+[
+  {
+    "key": "text",
+    "label": "Complaint Text",
+    "description": "Customer complaint that needs categorization and action recommendation",
+    "type": "string",
+    "required": true,
+    "inputTypes": ["json"]
+  }
+]
