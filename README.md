@@ -38,14 +38,14 @@ Below is a high-level architecture diagram showing the data and request flow acr
 ```mermaid
 flowchart TD
     subgraph Client UI
-        A[Streamlit Frontend (app.py)]
+        A[Streamlit Frontend - app.py]
     end
     subgraph Backend API
-        B[FastAPI Server (main.py)]
-        C[Agentic AI Pipeline (agentic_ai_pipeline.py)]
+        B[FastAPI Server - main.py]
+        C[Agentic AI Pipeline - agentic_ai_pipeline.py]
     end
     subgraph Data & ML
-        D[Category Classifier (DistilBERT)]
+        D[Category Classifier - DistilBERT]
         E[Urgency Scorer & Embeddings]
         F[ChromaDB Vector Store]
         G[Gemini LLM API]
@@ -66,7 +66,7 @@ flowchart TD
 
 ---
 
-# 1. `app.py` — 📊 Streamlit Dashboard
+## 1. `app.py` — 📊 Streamlit Dashboard
 
 This file implements the **interactive frontend** for the complaint AI system.
 
@@ -96,7 +96,7 @@ This file implements the **interactive frontend** for the complaint AI system.
 
 ---
 
-# 2. `main.py` — 🚀 FastAPI Backend
+## 2. `main.py` — 🚀 FastAPI Backend
 
 The **backend API** serves as the bridge between the frontend and the intelligent pipeline.
 
@@ -180,7 +180,7 @@ The **backend API** serves as the bridge between the frontend and the intelligen
 
 ---
 
-# 3. `agentic_ai_pipeline.py` — 🤖 Agentic AI Pipeline
+## 3. `agentic_ai_pipeline.py` — 🤖 Agentic AI Pipeline
 
 This is the **heart of the intelligent complaint processing workflow**.
 
@@ -204,11 +204,11 @@ This is the **heart of the intelligent complaint processing workflow**.
 
 ```mermaid
 flowchart TD
-    A[Input Complaints (DataFrame)]
+    A[Input Complaints - DataFrame]
     B[Classify Category]
     C[Score Urgency Index]
     D[Assign RAG Status]
-    E[Fetch/Refine Actions (ChromaDB + Gemini)]
+    E[Fetch/Refine Actions - ChromaDB + Gemini]
     F[Log to History]
     G[Return Results]
 
@@ -222,7 +222,7 @@ flowchart TD
 
 ---
 
-# 4. `urgency.py` — ⚡ Offline Urgency Data Preprocessing
+## 4. `urgency.py` — ⚡ Offline Urgency Data Preprocessing
 
 A **utility script** for annotating datasets with urgency index and RAG status.
 
@@ -236,7 +236,7 @@ A **utility script** for annotating datasets with urgency index and RAG status.
 
 ---
 
-# 5. `urgency_scorer.py` — 🧮 Alternative Urgency Pipeline
+## 5. `urgency_scorer.py` — 🧮 Alternative Urgency Pipeline
 
 Offers a **variant urgency scoring pipeline** using precomputed sentence embeddings.
 
@@ -247,7 +247,7 @@ Offers a **variant urgency scoring pipeline** using precomputed sentence embeddi
 
 ---
 
-# 6. `classifier.py` — 🏷️ Complaint Category Classifier Training
+## 6. `classifier.py` — 🏷️ Complaint Category Classifier Training
 
 Trains a **DistilBERT-based classifier** to categorize complaints.
 
@@ -262,7 +262,7 @@ Trains a **DistilBERT-based classifier** to categorize complaints.
 
 ---
 
-# 7. `requirements.txt` — 📦 Dependencies
+## 7. `requirements.txt` — 📦 Dependencies
 
 All required Python packages, including:
 
@@ -274,7 +274,7 @@ All required Python packages, including:
 
 ---
 
-# 8. `input.json` / `output.json` — API Schema Specs
+## 8. `input.json` / `output.json` — API Schema Specs
 
 Describe the **input and output schema** for the complaint processing API.
 
@@ -332,7 +332,7 @@ Describe the **input and output schema** for the complaint processing API.
 
 ---
 
-# 🧩 How It All Fits Together
+## 🧩 How It All Fits Together
 
 ```mermaid
 sequenceDiagram
@@ -354,7 +354,7 @@ sequenceDiagram
 
 ---
 
-# ⚙️ Getting Started
+## ⚙️ Getting Started
 
 1. **Install dependencies:**
    ```bash
@@ -377,25 +377,8 @@ sequenceDiagram
 
 ---
 
-# 📝 Best Practices & Notes
 
-```card
-{
-  "title": "Production Tips",
-  "content": "Secure your API keys, validate user input, and monitor logs for error patterns. LLM calls may incur cost and latency."
-}
-```
-
-```card
-{
-  "title": "Extending the Pipeline",
-  "content": "You can add more templates, improve urgency logic, or plug in more advanced LLMs as needed."
-}
-```
-
----
-
-# 🚩 Summary
+## 🚩 Summary
 
 - **Powerful AI agent** for complaint understanding and triage
 - **Full-stack:** From ML training to LLM refinement to user-facing dashboard
@@ -406,12 +389,6 @@ sequenceDiagram
 # 🙌 Contributing & Support
 
 Questions? Suggestions? Open an issue or PR!
-
----
-
-# 📄 License
-
-MIT License (or as specified in your repository)
 
 ---
 
