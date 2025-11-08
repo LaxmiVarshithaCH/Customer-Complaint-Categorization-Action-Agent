@@ -35,8 +35,8 @@ The project consists of several modules and files:
 
 1. **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/AGENTTHINKTEAM139_V2.git
-    cd AGENTTHINKTEAM139_V2
+    git clone https://github.com/LaxmiVarshithaCH/Customer-Complaint-Categorization-Action-Agent.git
+    cd Customer-Complaint-Categorization-Action-Agent
     ```
 3. **Create a virtual environment (recommended):**
     ```bash
@@ -174,7 +174,7 @@ flowchart TD
     F[Log to History]
     G[Return Results]
 
-    A --> B --> C --> D --> E --> F --G
+    A --> B --> C --> D --> E --> F --> G
 
 ```
 
@@ -298,9 +298,35 @@ Describe the **input and output schema** for the complaint processing API.
 
 ---
 
-## 🙌 Contributing & Support
+## 👥 Team
 
-Questions? Suggestions? Open an issue or PR!
+<table>
+  <tr>
+        <td align="center">
+      <a href="https://github.com/LaxmiVarshithaCH">
+        <img src="https://avatars.githubusercontent.com/LaxmiVarshithaCH" width="100px;" alt=""/>
+        <br />
+        <sub><b>Chennupalli Laxmi Varshitha</b></sub>
+      </a>
+      <br />
+    </td>
+    <td align="center">
+      <a href="https://github.com/bharath943">
+        <img src="https://avatars.githubusercontent.com/bharath943" width="100px;" alt=""/>
+        <br />
+        <sub><b>M Bharath Kumar Reddy</b></sub>
+      </a>
+      <br />
+            <td align="center">
+      <a href="https://github.com/bharath943">
+        <img src="https://avatars.githubusercontent.com/bharath943" width="100px;" alt=""/>
+        <br />
+        <sub><b>K Venkata Sai Tejith</b></sub>
+      </a>
+      <br />
+    </td>
+  </tr>
+</table>
 
 ---
 
