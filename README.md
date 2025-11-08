@@ -1,6 +1,8 @@
 # 📘 Customer Complaint Categorization & Action Agent
 
-This project is an **end-to-end Agentic AI** designed to analyze, categorize, and prioritize customer complaints, while also providing actionable recommendations for efficient resolution. It seamlessly integrates NLP, machine learning, vector search (ChromaDB), and LLM reasoning (Gemini API), all wrapped in a Streamlit dashboard with a FastAPI backend for robust performance.
+This project is an **end-to-end Agentic AI** designed to analyze, categorize, and prioritize customer complaints, while also providing actionable recommendations for efficient resolution. 
+
+It seamlessly integrates NLP, machine learning, vector search (ChromaDB), and LLM reasoning (Gemini API), all wrapped in a Streamlit dashboard with a FastAPI backend for robust performance.
 
 ---
 
@@ -154,7 +156,7 @@ This is the **heart of the intelligent complaint processing workflow**.
   - Urgent keyword matching
   - Sentiment scaling
   - Category weights
-- **RAG Status Assignment:** Dynamically determines Red/Amber/Green cutoffs based on data distribution.
+- **Red/Ambber/Green Status Assignment:** Dynamically determines Red/Amber/Green cutoffs based on data distribution.
 - **Action Suggestion:**
   - Vector search (ChromaDB) for similar past actions
   - Action templates as fallback
@@ -165,7 +167,7 @@ This is the **heart of the intelligent complaint processing workflow**.
 #### Data Pipeline Flow
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Input Complaints - DataFrame]
     B[Classify Category]
     C[Score Urgency Index]
